@@ -1,69 +1,41 @@
-# Welcome to your project
+# EquipView
 
-## Project info
+Drop in a CSV of plant equipment and every row becomes a machine you can read at a glance. A wider pipe means more flow, deeper pink means hotter, and the needle is pressure.
 
-**URL**: [https://your-vercel-url.com](https://equipview-hub.vercel.app/)
+**Live:** https://equipview-hub.vercel.app
 
-## How can I edit this code?
+![EquipView showing fifteen machines on a purple drawing sheet](public/og.jpg)
 
-There are several ways to work on this application.
+## What it does
 
-### Use your preferred IDE
+- Reads a CSV, or rows pasted from a spreadsheet, and draws a pump, valve, compressor, reactor, condenser or heat exchanger for each one. Anything else gets a plain housing.
+- Shows one machine's numbers next to the average for its kind.
+- Lets you slide a limit for flow, pressure or temperature. Every machine past it is flagged on the sheet, in the list and in the table.
+- Says in words how closely pressure follows temperature, and plots it.
+- Sorts the full table, and prints it or saves it as a PDF.
+- Keeps your last five files in the browser. Nothing is uploaded.
 
-If you want to work locally, clone the repository and push your changes as usual.
+## The file it expects
 
-Requirements:
-
-* Node.js
-* npm
-  Install via nvm if needed: [https://github.com/nvm-sh/nvm#installing-and-updating](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install dependencies.
-npm i
-
-# Step 4: Start the development server with hot reload.
-npm run dev
+```csv
+Equipment Name,Type,Flowrate,Pressure,Temperature
+Pump-1,Pump,120,5.2,110
 ```
 
-### Edit files directly on GitHub
+Units in the header, such as `Flow rate (m3/h)`, are fine. Rows without usable numbers are left out, and the page says which ones. There is a sample in [`public/sample_equipment_data.csv`](public/sample_equipment_data.csv).
 
-* Navigate to the file you want to edit.
-* Click the Edit button (pencil icon).
-* Make your changes and commit them.
+## Limits
 
-### Use GitHub Codespaces
+- Pipe width, colour and needle are scaled between the lowest and highest values in the file, so two files can't be compared by eye.
+- Units aren't converted. Flow is read as m³/h, pressure as bar and temperature as °C.
 
-* Go to the main page of the repository.
-* Click the Code button.
-* Open the Codespaces tab.
-* Click New codespace.
-* Edit files in the browser and commit and push when you’re done.
+## Run it
 
-## What technologies are used in this project?
+```sh
+npm install
+npm run dev
+npm test
+npm run build
+```
 
-This project is built with:
-
-* Vite
-* TypeScript
-* React
-* shadcn-ui
-* Tailwind CSS
-
-## How can I deploy this project?
-
-Deployment depends on your hosting provider. Common options include Vercel, Netlify, and Cloudflare Pages. Follow the deployment instructions for your chosen platform and connect the repository.
-
-## Can I connect a custom domain?
-
-Yes. Most hosting providers allow you to attach a custom domain through their dashboard. Check your provider’s documentation for steps on configuring DNS and SSL.
-
----
+React, TypeScript, Tailwind CSS and Papa Parse. The charts and machines are plain HTML and SVG.
